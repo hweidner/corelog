@@ -1,0 +1,8 @@
+. { 
+    forward . /etc/resolv.conf
+    cache
+    log
+    errors
+    health :9153
+    prometheus :9153
+}
