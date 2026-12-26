@@ -1,6 +1,6 @@
 # corelog - BSI IT-Grundschutz compliant CoreDNS logging
 
-# Introduction
+## Introduction
 
 The IT-Grundschutz of the German
 [Federal Office for Information Security](https://www.bsi.bund.de/EN/)
@@ -31,7 +31,7 @@ plugin can just turn on or off the classes
   * denial (requests for non-existant records or types)
   * error (any error while answering the query)
 
-# What corelog does
+## What corelog does
 
 corelog is a Docker image that runs CoreDNS and handles logging with
 respect of the IT-Grundschutz requirements. The log lines of CoreDNS are
@@ -45,7 +45,7 @@ The statistics includes the number of successful and denied queries, the number
 of errors, and a top 5 list of clients and target records both for successful
 and denied queries.
 
-# How to run corelog
+## How to run corelog
 
 Build the container image:
 
@@ -71,7 +71,7 @@ Watch the logs:
 Alternatively, use the Makefile, e.g. `make build` for building the container
 and `make run` to execute it in foreground.
 
-# How corelog works
+## How corelog works
 
 When running the container, CodeDNS is started, using the Corefile in
 `/etc/coredns/Corefile`. A custom Corefile can be provided as a Docker
@@ -90,7 +90,7 @@ If the container is terminated, the termination signal is forwarded
 to CoreDNS only, so that `corelog.py` has the chance to log its final
 statistics before terminating.
 
-# Bonus: Checkmk monitoring of CoreDNS statistics
+## Bonus: Checkmk monitoring of CoreDNS statistics
 
 When the container image is run with Docker (or Podman) and the
 Docker host is monitored by the [Checkmk](https://checkmk.com/)
@@ -103,7 +103,7 @@ This is done by providing a minimal `/usr/bin/check_mk_agent` script that
 submits the statistics to Checkmk. The Checkmk Docker plugin executes the
 Checkmk agent within the container if it exists under this path.
 
-# License
+## License
 
 This work is licensed under the MIT license.
 See the [LICENSE.txt](LICENSE.txt) file for the full text of the license.
