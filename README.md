@@ -49,7 +49,7 @@ and denied queries.
 
 Build the container image:
 
-  $ docker build -t corelog .
+    $ docker build -t corelog .
 
 Run corelog using the default (builtin) Corefile:
 
