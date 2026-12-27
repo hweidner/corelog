@@ -238,5 +238,11 @@ def checkmk_localcheck(status, name, perfdata, details, longoutput):
     long = "\\n" + "\\n".join(longoutput) + "\\n" if len(longoutput) > 0 else ""
     return f"{st} \"{name}\" {perfstr} {details}{long}"
 
+
+def initlocalcheck():
+    with open("/tmp/cmk_local_corelog.txt", "w", encoding="utf-8") as f:
+        f.write("0 \"CoreDNS log statistics\" - No data yet\\n")
+
+
 if __name__ == "__main__":
     main()
