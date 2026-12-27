@@ -125,6 +125,7 @@ def statistics(t_start: int, t_end: int):
     print(f"Other messages: {n_misc} ({n_misc/permin:.2f} per minute)")
     print()
 
+    cmk_long.append(f"CoreDNS request statistics for {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t_start))} - {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t_end))}\\n")
     cmk_perf.append(("total", total/permin))
     cmk_perf.append(("noerror", n_ok/permin))
     if total < 20:
